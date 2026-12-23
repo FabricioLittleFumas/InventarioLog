@@ -77,7 +77,24 @@ class InventarioApiTests {
                     .andExpect(jsonPath("$.totalElements").value(1));
             excluir(rota, id);
         }
+        mvc.perform(get("/usuarios-inventario").param("busca", "TESTE"))
+                .andExpect(jsonPath("$.content[0].id").value(usuario));
+        mvc.perform(get("/inventarios").param("busca", "14/12/2026").param("computadorId", Long.toString(pc)))
+                .andExpect(jsonPath("$.totalElements").value(1));
+        mvc.perform(get("/inventario-softwares").param("busca", "Chrome"))
+                .andExpect(status().isOk());
+        long outra = cadastrar("/inventarios", """
+                {"computadorId":%d,"usuarioId":%d,"dataColeta":"2026-12-15T10:00:00"}
+                """.formatted(pc, usuario));
+        mvc.perform(get("/computadores/" + pc + "/usuarios"))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(usuario));
+        excluir("/inventarios", outra);
+        mvc.perform(get("/usuarios-inventario/" + usuario + "/computadores"))
+                .andExpect(jsonPath("$[0].id").value(pc));
         excluir("/inventarios", inv);
+        mvc.perform(get("/computadores/" + pc + "/usuarios"))
+                .andExpect(jsonPath("$.length()").value(0));
         excluir("/computadores", pc);
         excluir("/softwares", software);
         excluir("/usuarios-inventario", usuario);

@@ -3,6 +3,9 @@ package br.com.inventariodevices.model;
 import br.com.inventariodevices.enums.TipoEquipamento;
 import br.com.inventariodevices.enums.StatusEquipamento;
 import java.time.LocalDateTime;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import org.hibernate.annotations.Immutable;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -54,4 +57,10 @@ public class Computador {
 
     @Column(name = "observacao", columnDefinition = "text")
     private String observacao;
+
+    // A associação é mantida pelas coletas, sem exclusão em cascata das entidades.
+    @ManyToMany(mappedBy = "computadores")
+    @Immutable
+    @Setter(lombok.AccessLevel.NONE)
+    private Set<Usuario> usuarios = new LinkedHashSet<>();
 }

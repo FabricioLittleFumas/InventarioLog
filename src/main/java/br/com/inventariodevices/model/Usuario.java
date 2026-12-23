@@ -1,5 +1,8 @@
 package br.com.inventariodevices.model;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+import org.hibernate.annotations.Immutable;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -31,4 +34,13 @@ public class Usuario {
 
     @Column(name = "ativo")
     private Boolean ativo = true;
+
+    // A associação é mantida pelas coletas, sem exclusão em cascata das entidades.
+    @ManyToMany
+    @JoinTable(name = "usuario_computador",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "computador_id"))
+    @Immutable
+    @Setter(lombok.AccessLevel.NONE)
+    private Set<Computador> computadores = new LinkedHashSet<>();
 }

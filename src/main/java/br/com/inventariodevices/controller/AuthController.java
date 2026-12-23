@@ -29,6 +29,9 @@ import jakarta.servlet.http.HttpServletRequest;
 @CrossOrigin
 public class AuthController {
 
+    @org.springframework.beans.factory.annotation.Value("${app.acesso-rede:false}")
+    private boolean acessoRede;
+
 	@Autowired private AuthenticationManager authenticationManager;
     @Autowired private JwtTokenUtil jwtTokenUtil;
     @Autowired private UserInfoUserDetailsService userDetailsService;
@@ -37,6 +40,11 @@ public class AuthController {
     @PostMapping({"/authenticate", "/authenticate/modal-entrar"})
     public ResponseEntity<?> createAuthenticationToken(@RequestBody JwtRequest authenticationRequest,
             HttpServletRequest request) {
+        if (acessoRede && !request.getRemoteAddr().equals(request.getLocalAddr())
+                && "admin@gmail.com".equalsIgnoreCase(authenticationRequest.getEmail())) {
+            return ResponseEntity.status(403).body(Map.of("message",
+                    "A conta administrativa inicial requer acesso pelo servidor."));
+        }
         authenticate(authenticationRequest.getEmail(), authenticationRequest.getPassword());
 
         final UserDetails userDetails = userDetailsService.loadUserByUsername(authenticationRequest.getEmail());

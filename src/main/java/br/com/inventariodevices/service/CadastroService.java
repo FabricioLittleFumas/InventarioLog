@@ -52,7 +52,7 @@ public abstract class CadastroService<E, D> {
         return resposta(buscar(id));
     }
 
-    public PaginaResposta<D> listar(int page, int size, Long computadorId, Long inventarioId) {
+    public PaginaResposta<D> listar(int page, int size, Long computadorId, Long inventarioId, String busca) {
         if (page < 0 || size < 1 || size > 100 || (long) page * size > Integer.MAX_VALUE) {
             throw invalido("Pagina ou tamanho invalido");
         }
@@ -63,6 +63,7 @@ public abstract class CadastroService<E, D> {
         Long id = computadorId != null ? computadorId : inventarioId;
         Specification<E> filtro = (root, query, cb) -> id == null ? cb.conjunction()
                 : cb.equal(root.get(vinculo).get("id"), id);
+        if (!busca.isBlank()) filtro = filtro.and(PesquisaInventario.contem(busca.strip()));
         var pagina = consultas.findAll(filtro,
                 PageRequest.of(page, size, Sort.by("id").descending())).map(this::resposta);
         return new PaginaResposta<>(pagina.getContent(), page, size, pagina.getTotalElements(),

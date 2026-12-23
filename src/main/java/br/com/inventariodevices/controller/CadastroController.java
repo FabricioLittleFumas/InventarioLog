@@ -20,8 +20,9 @@ public abstract class CadastroController<D> {
     public PaginaResposta<D> listar(@RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
             @RequestParam(required = false) Long computadorId,
-            @RequestParam(required = false) Long inventarioId) {
-        return service.listar(page, size, computadorId, inventarioId);
+            @RequestParam(required = false) Long inventarioId,
+            @RequestParam(defaultValue = "") String busca) {
+        return service.listar(page, size, computadorId, inventarioId, busca);
     }
 
     @GetMapping("/{id}")
