@@ -20,12 +20,19 @@ public abstract class CadastroService<E, D> {
     private final JpaRepository<E, Long> repository;
     private final JpaSpecificationExecutor<E> consultas;
     private final String vinculo;
+    private final boolean ordenarPorSoftware;
 
     protected <R extends JpaRepository<E, Long> & JpaSpecificationExecutor<E>>
             CadastroService(R repository, String vinculo) {
+        this(repository, vinculo, false);
+    }
+
+    protected <R extends JpaRepository<E, Long> & JpaSpecificationExecutor<E>>
+            CadastroService(R repository, String vinculo, boolean ordenarPorSoftware) {
         this.repository = repository;
         this.consultas = repository;
         this.vinculo = vinculo;
+        this.ordenarPorSoftware = ordenarPorSoftware;
     }
 
     protected abstract E novo();
@@ -64,8 +71,11 @@ public abstract class CadastroService<E, D> {
         Specification<E> filtro = (root, query, cb) -> id == null ? cb.conjunction()
                 : cb.equal(root.get(vinculo).get("id"), id);
         if (!busca.isBlank()) filtro = filtro.and(PesquisaInventario.contem(busca.strip()));
+        var ordenacao = ordenarPorSoftware
+                ? Sort.by(Sort.Order.asc("software.nome").ignoreCase(), Sort.Order.asc("id"))
+                : Sort.by("id").descending();
         var pagina = consultas.findAll(filtro,
-                PageRequest.of(page, size, Sort.by("id").descending())).map(this::resposta);
+                PageRequest.of(page, size, ordenacao)).map(this::resposta);
         return new PaginaResposta<>(pagina.getContent(), page, size, pagina.getTotalElements(),
                 pagina.getTotalPages(), pagina.isFirst(), pagina.isLast());
     }

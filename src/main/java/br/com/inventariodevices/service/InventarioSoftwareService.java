@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 public class InventarioSoftwareService extends CadastroService<InventarioSoftware, InventarioSoftwareDTO> {
 
     public InventarioSoftwareService(InventarioSoftwareRepository repository) {
-        super(repository, "inventario");
+        super(repository, "inventario", true);
     }
 
     @Override

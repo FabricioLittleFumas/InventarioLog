@@ -41,6 +41,7 @@ C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\co
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\dto\TecladoDTO.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\dto\UsuarioDTO.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\dto\UsuarioResumo.java
+C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\dto\VinculoDTO.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\enums\StatusEquipamento.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\enums\TipoDisco.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\enums\TipoEquipamento.java
@@ -102,6 +103,7 @@ C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\co
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\service\MemoriaRamService.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\service\MonitorService.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\service\MouseService.java
+C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\service\PesquisaInventario.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\service\ProcessadorService.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\service\RefreshTokenService.java
 C:\Users\fabricio.CPD\Desktop\EscolaBackend\InventarioDevice\src\main\java\br\com\inventariodevices\service\SetorService.java
